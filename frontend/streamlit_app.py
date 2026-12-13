@@ -21,7 +21,34 @@ PROJECT_ROOT = Path(__file__).resolve().parents[1]
 if str(PROJECT_ROOT) not in sys.path:
     sys.path.insert(0, str(PROJECT_ROOT))
 
+# Load local .env values when running on a developer machine.
 load_dotenv(PROJECT_ROOT / ".env")
+
+# Streamlit Community Cloud stores credentials in st.secrets.
+# Copy them into environment variables before importing application
+# modules, because the Adzuna and Gemini services read os.getenv().
+STREAMLIT_SECRET_KEYS = (
+    "ADZUNA_APP_ID",
+    "ADZUNA_APP_KEY",
+    "ADZUNA_COUNTRY",
+    "GOOGLE_API_KEY",
+    "GEMINI_MODEL",
+    "ADZUNA_SALARY_PERIOD",
+)
+
+for secret_key in STREAMLIT_SECRET_KEYS:
+    # Preserve values already loaded from the local .env file.
+    if os.getenv(secret_key):
+        continue
+
+    try:
+        secret_value = st.secrets.get(secret_key)
+    except Exception:
+        # Local runs may not have a Streamlit secrets.toml file.
+        secret_value = None
+
+    if secret_value is not None:
+        os.environ[secret_key] = str(secret_value)
 
 from app.graph.workflow import graph
 from app.services.report import generate_markdown
