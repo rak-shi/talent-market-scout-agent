@@ -1,0 +1,50 @@
+{
+    "summary": "The Hyderabad market demonstrates brisk recruitment activity for data analytics roles, with 49 of 50 sampled positions posted within the last 30 days. Hiring demand is distributed across global capability centers and enterprise software firms, including Seismic, TriNet, and Amgen. Compensation transparency is entirely absent across all observed postings, necessitating external benchmarking for compensation planning.",
+    "insights": [
+        {
+            "finding": "Recent hiring activity is heavily concentrated in the last 30 days.",
+            "confidence": "High",
+            "postings_count": 49,
+            "explanation": "A total of 49 out of 50 active listings were posted within the past 30 days, reflecting immediate active recruitment efforts."
+        },
+        {
+            "finding": "Compensation transparency is entirely lacking in advertised listings.",
+            "confidence": "High",
+            "postings_count": 50,
+            "explanation": "None of the 50 tracked postings provided disclosed salary figures, resulting in a 0.0% disclosure rate."
+        },
+        {
+            "finding": "SQL is the most frequently specified technical prerequisite in the structured dataset.",
+            "confidence": "Low",
+            "postings_count": 3,
+            "explanation": "Structured skill extraction identified SQL in 3 postings, while AWS appeared in 1 listing."
+        }
+    ],
+    "recommendations": {
+        "suggested_title": "Data Analyst",
+        "salary_min": null,
+        "salary_max": null,
+        "currency": "INR",
+        "salary_period": "",
+        "top_skills": [
+            "sql",
+            "aws"
+        ]
+    },
+    "hiring_outlook": "Competitive",
+    "hiring_outlook_reason": "High posting velocity with 49 new listings in 30 days across notable multinational firms indicates active employer competition for analytics talent, while complete absence of salary data may require compelling offers to attract candidates.",
+    "run_notes": [
+        "Hiring request received and validated.",
+        "Search plan generated.",
+        "Search titles: Data analyst, Junior Data analyst, Associate Data analyst",
+        "Date range: Last 30 days.",
+        "Retrieved 50 new unique postings.",
+        "Total unique postings: 50.",
+        "Python analysed 50 postings.",
+        "Evidence prepared for LLM interpretation.",
+        "No clarification was required.",
+        "Unique postings analysed: 50.",
+        "Search broadening attempts: 0.",
+        "Comparable salary statistics unavailable."
+    ]
+}

@@ -1,0 +1,54 @@
+{
+    "summary": "The Hyderabad software engineering market shows sustained demand driven by major enterprise firms and Global Capability Centers, with 76 active postings tracked over the past month. Hiring activity is led by multinational tech employers like Amazon and IBM seeking varied experience tiers from trainee to managerial levels. Salary transparency remains minimal across postings, creating reliance on internal bands rather than published market benchmarks.",
+    "insights": [
+        {
+            "finding": "Hiring demand is concentrated among multinational enterprise technology companies and GCCs in Hyderabad.",
+            "confidence": "High",
+            "postings_count": 76,
+            "explanation": "Out of 76 analysed postings, major employers such as Amazon (including ADCI HYD 13 SEZ), IBM, and GCC India account for significant recruitment volume across early-career and senior engineering positions."
+        },
+        {
+            "finding": "Core backend technologies remain the primary programming requirement, with Java emerging as the top skill.",
+            "confidence": "Low",
+            "postings_count": 6,
+            "explanation": "Java was explicitly cited in 6 postings, followed by Python (3), JavaScript (2), and Node.js (2), confirming standard object-oriented and web back-end fundamentals."
+        },
+        {
+            "finding": "Amazon represents the single largest individual hiring entity in the target market.",
+            "confidence": "Medium",
+            "postings_count": 11,
+            "explanation": "Amazon alone accounts for 11 tracked postings in the Hyderabad market across software engineering disciplines."
+        }
+    ],
+    "recommendations": {
+        "suggested_title": "Software Engineer",
+        "salary_min": null,
+        "salary_max": null,
+        "currency": "INR",
+        "salary_period": null,
+        "top_skills": [
+            "java",
+            "python",
+            "javascript",
+            "node.js",
+            "sql",
+            "spring boot",
+            "aws",
+            "react"
+        ]
+    },
+    "hiring_outlook": "Competitive",
+    "hiring_outlook_reason": "With prominent multinational employers such as Amazon and IBM actively competing for talent across Hyderabad, recruiting entry-level software talent requires competitive positioning against established corporate brands.",
+    "run_notes": [
+        "Hiring request received.",
+        "Hiring request clarified by user.",
+        "Search plan generated.",
+        "Search titles: Associate Software Engineer, Junior Software Engineer, Graduate Software Engineer, Software Engineer Trainee, Entry Level Software Engineer",
+        "Target postings: 50",
+        "Retrieved 27 new unique postings.",
+        "Search broadening attempt 1.",
+        "Retrieved 49 new unique postings.",
+        "Analysed 76 postings in 1 batch(es).",
+        "Salary percentiles were not calculable due to low disclosure rate (6.58%, 5 postings disclosing compensation)."
+    ]
+}
