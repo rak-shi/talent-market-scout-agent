@@ -6,8 +6,6 @@ The agent accepts a hiring request, identifies missing information, asks targete
 
 ## Live Demo
 
-Try the deployed Streamlit application:
-
 **[Open Talent Market Scout](https://talent-market-scout-agent-rakshi.streamlit.app/)**
 
 ## Key Features
@@ -35,39 +33,52 @@ Try the deployed Streamlit application:
 | Frontend | Streamlit |
 | Testing | Pytest |
 
-## Architecture
+## System Architecture
 
-The application follows a state-driven LangGraph workflow.
+The following diagram illustrates the six-layer architecture of the Talent Market Scout Agent, from recruiter interaction to final market intelligence reports.
+
+![Talent Market Scout Agent – Six-Layer System Architecture](docs/architecture.png)
+
+### Architecture Overview
+
+1. **User Interaction Layer:** Recruiter input, Streamlit interface, and clarification questions.
+2. **AI Orchestration Layer:** LangGraph StateGraph, typed state, conditional routing, clarification, and workflow resumption.
+3. **AI & Tool Integration Layer:** Google Gemini, LangChain, job-search tool, and Pydantic validation.
+4. **External Data Layer:** Adzuna API, pagination, job retrieval, and duplicate removal.
+5. **Data Processing & Analytics Layer:** Normalization, batch processing, employer, skill, salary, recency, and demand analysis.
+6. **Output & Reporting Layer:** Structured JSON, Markdown reports, market insights, and recommendations.
+
+### Workflow
 
 ```text
-                  START
-                    |
-                  Intake
-                    |
-          Is clarification needed?
-               /         \
-             Yes          No
-              |            |
-           Clarify       Plan
-              |            |
-          Resume          Plan
-              \            /
-                   Fetch
-                     |
-              Enough results?
-                /        \
-              No          Yes
-              |            |
-           Broaden       Analyse
-              |            |
-           Retry limit?   Brief
-              |            |
-           Fetch/Analyse   END
+Recruiter
+   |
+Streamlit Interface
+   |
+LangGraph Workflow
+   |
+Clarification Required?
+   | Yes → Ask Questions → Resume Workflow
+   | No
+   |
+Search Planning (Gemini)
+   |
+LangChain Job Search Tool
+   |
+Adzuna Jobs API
+   |
+Job Retrieval & Deduplication
+   |
+Market Analysis
+   |
+Pydantic Validation
+   |
+JSON & Markdown Reports
+   |
+Recruiter Results
 ```
 
-The clarification node uses `interrupt()`. The workflow resumes with `Command(resume=...)` using the same `thread_id`.
-
-The application uses LangGraph's `InMemorySaver` checkpointer for the assessment implementation. Paused executions are not durable across application restarts.
+The clarification workflow uses `interrupt()` and `Command(resume=...)` with the same thread ID. The application uses LangGraph's `InMemorySaver` checkpointer for the assessment implementation.
 
 ## Project Structure
 
@@ -98,6 +109,9 @@ market-scout-agent/
 ├── samples/
 │
 ├── tests/
+│
+├── docs/
+│   └── architecture.png
 │
 ├── .env.example
 ├── .gitignore
@@ -145,8 +159,6 @@ pip install -r requirements.txt
 
 ### 4. Configure environment variables
 
-Copy the example environment file:
-
 ```powershell
 Copy-Item .env.example .env
 ```
@@ -170,7 +182,7 @@ Configure the Adzuna country code for your target market. Configure the salary c
 
 ## Running the Application
 
-### Streamlit interface
+### Streamlit Interface
 
 ```powershell
 python -m streamlit run frontend/streamlit_app.py
@@ -178,13 +190,11 @@ python -m streamlit run frontend/streamlit_app.py
 
 Open the local URL displayed in the terminal.
 
-### CLI application
+### CLI Application
 
 ```powershell
 python -m app.main
 ```
-
-The CLI supports clarification and resumes the same LangGraph thread after the user provides an answer. Generated JSON and Markdown reports are written to `samples/`.
 
 ## Running Tests
 
@@ -222,25 +232,25 @@ The retrieval layer:
 - Removes duplicate postings using job identifiers and URLs.
 - Records the API-reported total and the number of postings actually retrieved.
 
-The configured retrieval limits are safeguards, not a guarantee that every matching job in the market will be collected.
+These limits are safeguards and do not guarantee that every matching job in the market will be collected.
 
 ## Market Analysis Methodology
 
-### Job demand
+### Job Demand
 
 Analyses the number of retrieved job postings and their distribution across employers.
 
-### Employer analysis
+### Employer Analysis
 
 Counts postings by employer to identify organizations with repeated hiring activity.
 
-### Skills analysis
+### Skills Analysis
 
 - Identifies skills from available job-posting information.
 - Counts each skill at most once per posting.
 - Normalizes common aliases such as `Postgres` and `PostgreSQL`.
 
-### Salary analysis
+### Salary Analysis
 
 - Uses one salary observation per posting.
 - Uses the midpoint when both salary bounds are available.
@@ -248,13 +258,11 @@ Counts postings by employer to identify organizations with repeated hiring activ
 - Calculates percentiles only when salary observations have a consistent configured currency and period.
 - Does not invent missing salary information.
 
-Adzuna salary values must be interpreted carefully. The salary period is configured explicitly rather than inferred from the numeric value.
-
-### Recency analysis
+### Recency Analysis
 
 Analyses posting dates against the selected date range to estimate recent hiring activity.
 
-### Confidence and hiring outlook
+### Confidence and Hiring Outlook
 
 Confidence labels are implementation heuristics based on the number of supporting postings:
 
@@ -264,7 +272,7 @@ Confidence labels are implementation heuristics based on the number of supportin
 | 8–19 | Medium |
 | Fewer than 8 | Low |
 
-The hiring outlook uses one of the assessment's required classifications:
+The hiring outlook uses one of the required classifications:
 
 - Favourable
 - Competitive
@@ -274,17 +282,17 @@ The classification is directional and based on observed job advertisements, empl
 
 ## Batching and Processing Limits
 
-The analysis supports a batch size of up to 200 postings.
+The analysis pipeline supports processing postings in batches of up to 200.
 
-When the collected result set exceeds 200 postings:
+When more than 200 postings are supplied to the analysis pipeline:
 
-1. The postings are divided into batches of up to 200.
+1. Postings are divided into batches of up to 200.
 2. Each batch is processed separately for LLM-based analysis.
-3. Batch results are combined for the final market brief.
+3. Batch results are combined into the final market brief.
 
-The retrieval layer is separately limited by the configured target, page count, and Adzuna API access.
+**Current retrieval limitation:** The Adzuna retrieval configuration caps the target at 200 postings per search. Therefore, the more-than-200-posting batch-processing path is supported by the analysis implementation but is not reached through the current default retrieval limit.
 
-Search broadening is limited to two retries. The minimum-posting threshold is an implementation setting, not a Joveo-prescribed value.
+Search broadening is limited to two retries.
 
 ## Known Limitations
 
@@ -294,24 +302,33 @@ Search broadening is limited to two retries. The minimum-posting threshold is an
 - Salary comparisons require consistent currency and period information.
 - Hiring outlook is directional because job advertisements do not provide direct candidate-supply data.
 - `InMemorySaver` does not persist interrupted workflows across application restarts.
-- The Streamlit application is an assessment/demo implementation, not a multi-user production service.
+- The default retrieval target is capped at 200 postings per search.
+- The application is an assessment/demo implementation, not a multi-user production service.
+
+## Sample Outputs
+
+The `samples/` directory contains examples for:
+
+- Clear hiring requests that proceed without clarification.
+- Ambiguous hiring requests that require clarification.
+- Structured JSON market briefs.
+- Readable Markdown market reports.
+
+These examples demonstrate the application's input, clarification, and reporting workflows.
 
 ## Submission Deliverables
 
 - Public GitHub repository
-- `.env.example` with no real credentials
-- Sample JSON and Markdown market reports in `samples/`
-- One-page architecture and implementation write-up in `WRITEUP.md`
+- `.env.example` without real credentials
+- Sample JSON and Markdown market reports
+- System architecture diagram
+- One-page implementation write-up (`WRITEUP.md`)
 - Live Streamlit demonstration
-- 2–3 minute demo walkthrough video (add its link here once uploaded)
+- 2–3 minute demo walkthrough video (link to be added after recording)
 
 **Repository:** https://github.com/rak-shi/talent-market-scout-agent
 
-**Live application:** https://talent-market-scout-agent-rakshi.streamlit.app/
-
-Do not commit the confidential assessment PDF or any API secrets.
-
----
+**Live Application:** https://talent-market-scout-agent-rakshi.streamlit.app/
 
 ## Author
 
