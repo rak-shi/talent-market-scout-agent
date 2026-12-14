@@ -145,6 +145,8 @@ def create_initial_state(
     experience,
     work_mode,
     currency,
+    date_range,
+    max_days_old,
 ):
     """
     Create the initial LangGraph state.
@@ -168,9 +170,9 @@ def create_initial_state(
         "questions_asked": [],
 
         "search_titles": [],
-        "date_range": "Last 30 days",
-        "max_days_old": 30,
-        "target_postings": 100,
+        "date_range": date_range,
+        "max_days_old": max_days_old,
+        "target_postings": 200,
         "search_attempt": 0,
 
         "postings": [],
@@ -1049,22 +1051,42 @@ def render_recommendations_section(brief, stats):
 # REPORT: HIRING OUTLOOK
 # =========================================================
 
-def render_outlook_section(brief):
+def render_outlook_section(brief, stats=None):
     """Display the selected hiring outlook and explanation."""
 
     st.subheader("Hiring Outlook")
 
-    outlook = (
-        brief.get("hiring_outlook")
-        or brief.get("outlook")
-        or "Not available"
-    )
+    stats = stats or {}
+    try:
+        total_postings = int(stats.get("total_postings") or 0)
+    except (TypeError, ValueError):
+        total_postings = 0
 
-    reason = (
-        brief.get("hiring_outlook_reason")
-        or brief.get("reason")
-        or "No explanation provided."
-    )
+    if total_postings == 0:
+        outlook = "Insufficient Data"
+        reason = (
+            "No job postings were retrieved for this search. "
+            "A hiring outlook cannot be determined from an empty sample."
+        )
+    else:
+        outlook = (
+            brief.get("hiring_outlook")
+            or brief.get("outlook")
+            or "Not available"
+        )
+        reason = (
+            brief.get("hiring_outlook_reason")
+            or brief.get("reason")
+            or "No explanation provided."
+        )
+
+        # Avoid repeating the candidate-supply limitation.
+        reason = re.sub(
+            r"(?i)\\s*candidate supply (?:was not|is not) "
+            r"(?:directly )?measured\\.?\\s*",
+            " ",
+            str(reason),
+        ).strip()
 
     st.markdown(
         f"### {outlook}"
@@ -1253,7 +1275,7 @@ def render_final_report(result):
 
     st.divider()
 
-    render_outlook_section(brief)
+    render_outlook_section(brief, stats)
 
     st.divider()
 
@@ -1351,6 +1373,8 @@ def start_research(
     experience,
     work_mode,
     currency,
+    date_range,
+    max_days_old,
 ):
     """Start a new LangGraph research request."""
 
@@ -1360,6 +1384,7 @@ def start_research(
         "experience": experience.strip(),
         "work_mode": work_mode,
         "currency": currency,
+        "date_range": date_range,
     }
 
     initial_state = create_initial_state(
@@ -1368,6 +1393,8 @@ def start_research(
         experience=experience,
         work_mode=work_mode,
         currency=currency,
+        date_range=date_range,
+        max_days_old=max_days_old,
     )
 
     thread_id = (
@@ -1464,7 +1491,7 @@ with st.sidebar:
     st.write(
         os.getenv(
             "GEMINI_MODEL",
-            "gemini-3.8-flash",
+            "gemini-3.5-flash-lite",
         )
     )
 
@@ -1532,11 +1559,21 @@ with st.form("hiring_request_form"):
             index=0,
         )
 
-        st.text_input(
+        date_range_options = {
+            "Last 7 days": 7,
+            "Last 15 days": 15,
+            "Last 30 days": 30,
+            "Last 60 days": 60,
+            "Last 90 days": 90,
+        }
+
+        date_range = st.selectbox(
             "Search Date Range",
-            value="Last 30 days",
-            disabled=True,
+            options=list(date_range_options.keys()),
+            index=2,
+            help="Choose how recently job postings must have been published.",
         )
+        max_days_old = date_range_options[date_range]
 
     submitted = st.form_submit_button(
         "Start Market Research",
@@ -1569,6 +1606,8 @@ if submitted:
                 experience=experience,
                 work_mode=work_mode,
                 currency=currency,
+                date_range=date_range,
+                max_days_old=max_days_old,
             )
 
             st.rerun()

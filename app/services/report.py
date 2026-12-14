@@ -1,6 +1,8 @@
 
 # =========================================================
 # TALENT MARKET SCOUT - MARKDOWN REPORT GENERATOR
+
+import re
 # =========================================================
 
 
@@ -203,7 +205,11 @@ def generate_markdown(brief, analysis):
     lines.append("")
 
     lines.append(
-        f"**Total Postings:** {total}"
+        f"**Retrieved Postings Analysed:** {total}"
+    )
+    lines.append(
+        "This is the number of unique postings retrieved and analysed, "
+        "not necessarily Adzuna's total matching-job count."
     )
     lines.append("")
 
@@ -585,17 +591,33 @@ def generate_markdown(brief, analysis):
     lines.append("## Hiring Outlook")
     lines.append("")
 
-    outlook = (
-        brief.get("hiring_outlook")
-        or brief.get("outlook")
-        or "Not available"
-    )
+    if total == 0:
+        # Never infer a market outlook from an empty posting sample.
+        outlook = "Insufficient Data"
+        outlook_reason = (
+            "No job postings were retrieved for this search. "
+            "A hiring outlook cannot be determined from an empty sample."
+        )
+    else:
+        outlook = (
+            brief.get("hiring_outlook")
+            or brief.get("outlook")
+            or "Not available"
+        )
 
-    outlook_reason = (
-        brief.get("hiring_outlook_reason")
-        or brief.get("reason")
-        or "No explanation provided."
-    )
+        outlook_reason = (
+            brief.get("hiring_outlook_reason")
+            or brief.get("reason")
+            or "No explanation provided."
+        )
+
+        # Remove a repeated candidate-supply disclaimer from model text.
+        outlook_reason = re.sub(
+            r"(?i)\\s*candidate supply (?:was not|is not) "
+            r"(?:directly )?measured\\.?\\s*",
+            " ",
+            str(outlook_reason),
+        ).strip()
 
     lines.append(
         f"**{outlook}**"
@@ -609,13 +631,13 @@ def generate_markdown(brief, analysis):
 
     lines.append("")
 
-    lines.append(
-        "Interpretation limitation: job-posting activity "
-        "measures advertised demand, not the size or availability "
-        "of the candidate supply."
-    )
-
-    lines.append("")
+    if total > 0:
+        lines.append(
+            "Interpretation limitation: job-posting activity "
+            "measures advertised demand, not the size or availability "
+            "of the candidate supply."
+        )
+        lines.append("")
 
     # =====================================================
     # 10. RUN NOTES

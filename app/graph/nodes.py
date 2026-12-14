@@ -30,7 +30,8 @@ load_dotenv()
 MIN_POSTINGS_TO_ANALYSE = 30
 MAX_BROADENING_RETRIES = 2
 BATCH_SIZE = 200
-DEFAULT_TARGET_POSTINGS = 100
+DEFAULT_TARGET_POSTINGS = 200
+MAX_TARGET_POSTINGS = 200
 
 VAGUE_ROLES = {
     "engineer",
@@ -317,10 +318,11 @@ def plan_node(state: ScoutState):
             unique_titles.append(title)
             seen.add(key)
 
-    target = int(
+    requested_target = int(
         state.get("target_postings")
         or DEFAULT_TARGET_POSTINGS
     )
+    target = max(1, min(requested_target, MAX_TARGET_POSTINGS))
 
     max_days_old = int(
         state.get("max_days_old")
@@ -369,6 +371,7 @@ def _build_search_tool_args(
     role: str,
     location: str,
     max_days_old: int,
+    target_postings: int = DEFAULT_TARGET_POSTINGS,
 ):
     """
     Map Gemini-selected arguments to the actual tool schema.
@@ -377,6 +380,10 @@ def _build_search_tool_args(
     """
 
     raw_args = raw_args or {}
+    state_target_postings = max(
+        1,
+        min(int(target_postings or DEFAULT_TARGET_POSTINGS), MAX_TARGET_POSTINGS),
+    )
 
     aliases = {
         "role": [
@@ -407,6 +414,8 @@ def _build_search_tool_args(
             "results_per_page", "limit"
         ],
         "limit": ["limit", "results_per_page"],
+        "target_postings": ["target_postings", "target", "limit"],
+        "target": ["target", "target_postings", "limit"],
         "country": ["country"],
     }
 
@@ -464,6 +473,11 @@ def _build_search_tool_args(
                 "limit",
             }:
                 selected_value = 50
+
+            elif field_name in {"target_postings", "target"}:
+                selected_value = int(
+                    state_target_postings
+                )
 
             elif field_name == "country":
                 selected_value = os.getenv(
@@ -601,6 +615,13 @@ def fetch_node(state: ScoutState):
     max_days_old = int(
         state.get("max_days_old") or 30
     )
+    target_postings = max(
+        1,
+        min(
+            int(state.get("target_postings") or DEFAULT_TARGET_POSTINGS),
+            MAX_TARGET_POSTINGS,
+        ),
+    )
 
     existing_postings = list(
         state.get("postings") or []
@@ -692,6 +713,7 @@ Do not invent another city or job category.
             role=selected_title,
             location=location,
             max_days_old=max_days_old,
+            target_postings=target_postings,
         )
 
         log_step("Calling Adzuna API")
@@ -954,6 +976,33 @@ def _confidence_for_count(
     return "Low"
 
 
+def _display_skill_name(skill: str) -> str:
+    """Preserve conventional capitalization for common technical skills."""
+    aliases = {
+        "sql": "SQL",
+        "postgres": "Postgres",
+        "postgresql": "PostgreSQL",
+        "power bi": "Power BI",
+        "aws": "AWS",
+        "gcp": "GCP",
+        "api": "API",
+        "apis": "APIs",
+        "etl": "ETL",
+        "excel": "Excel",
+        "python": "Python",
+        "java": "Java",
+        "javascript": "JavaScript",
+        "typescript": "TypeScript",
+        "mongodb": "MongoDB",
+        "mysql": "MySQL",
+        "nosql": "NoSQL",
+        "dbt": "dbt",
+        "azure": "Azure",
+    }
+    key = str(skill or "").strip().casefold()
+    return aliases.get(key, str(skill or "").strip().title())
+
+
 def _build_verified_insights(
     stats: dict,
 ) -> list[Insight]:
@@ -1056,7 +1105,7 @@ def _build_verified_insights(
             insights.append(
                 Insight(
                     finding=(
-                        f"{skill.title()} is the most frequently "
+                        f"{_display_skill_name(skill)} is the most frequently "
                         "identified skill in the retrieved sample."
                     ),
                     confidence=_confidence_for_count(
@@ -1705,7 +1754,10 @@ EVIDENCE RULES:
         "Candidate supply was not directly measured."
     )
 
-    if limitation.lower() not in outlook_reason.lower():
+    normalized_reason = " ".join(outlook_reason.casefold().split())
+    normalized_limitation = " ".join(limitation.casefold().split())
+
+    if normalized_limitation not in normalized_reason:
 
         outlook_reason = (
             outlook_reason.rstrip(". ")
