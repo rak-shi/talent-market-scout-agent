@@ -1,6 +1,8 @@
 # Talent Market Scout Agent
 
-A human-in-the-loop talent market research agent built for the Joveo technical assessment. It accepts a hiring request, clarifies ambiguous inputs, uses a model-directed LangChain tool to fetch Adzuna job postings, deduplicates them, analyses demand/compensation/skills, and produces a Pydantic-backed JSON and Markdown market brief.
+An AI-powered, human-in-the-loop talent market research agent built for the Joveo technical assessment using **LangGraph, LangChain, Google Gemini, and the Adzuna Jobs API**.
+
+The agent accepts a hiring request, identifies missing information, asks targeted clarification questions when needed, retrieves real job postings, removes duplicates, analyses market trends, and generates structured JSON and Markdown market reports.
 
 ## Live Demo
 
@@ -8,84 +10,309 @@ Try the deployed Streamlit application:
 
 **[Open Talent Market Scout](https://talent-market-scout-agent-rakshi.streamlit.app/)**
 
+## Key Features
+
+- **Human-in-the-loop clarification:** Uses LangGraph `interrupt()` to clarify ambiguous job titles, locations, and hiring requirements.
+- **Resumable workflow:** Resumes interrupted executions using `Command(resume=...)` and the same thread ID.
+- **LLM-directed job search:** Gemini selects search queries and invokes the Adzuna API through a LangChain `@tool`.
+- **Real job data:** Retrieves job postings from the Adzuna API.
+- **Pagination and deduplication:** Collects results across API pages and removes duplicate postings.
+- **Search broadening:** Retries with broader search criteria when the initial result count is insufficient, up to two retries.
+- **Market analysis:** Analyses posting volume, employer frequency, skills, salary information, and job recency.
+- **Structured reporting:** Generates Pydantic-validated JSON and readable Markdown reports.
+- **Fallback handling:** Handles insufficient results and common API or LLM failures without inventing market data.
+
+## Technology Stack
+
+| Component | Technology |
+|---|---|
+| Language | Python |
+| Agent orchestration | LangGraph |
+| LLM integration | LangChain |
+| Language model | Google Gemini |
+| Job data source | Adzuna API |
+| Data validation | Pydantic |
+| Frontend | Streamlit |
+| Testing | Pytest |
+
+## Architecture
+
+The application follows a state-driven LangGraph workflow.
+
+```text
+                  START
+                    |
+                  Intake
+                    |
+          Is clarification needed?
+               /         \
+             Yes          No
+              |            |
+           Clarify       Plan
+              |            |
+          Resume          Plan
+              \            /
+                   Fetch
+                     |
+              Enough results?
+                /        \
+              No          Yes
+              |            |
+           Broaden       Analyse
+              |            |
+           Retry limit?   Brief
+              |            |
+           Fetch/Analyse   END
+```
+
+The clarification node uses `interrupt()`. The workflow resumes with `Command(resume=...)` using the same `thread_id`.
+
+The application uses LangGraph's `InMemorySaver` checkpointer for the assessment implementation. Paused executions are not durable across application restarts.
+
+## Project Structure
+
+```text
+market-scout-agent/
+│
+├── app/
+│   ├── graph/
+│   │   ├── state.py
+│   │   ├── nodes.py
+│   │   └── workflow.py
+│   │
+│   ├── schemas/
+│   │   └── brief.py
+│   │
+│   ├── services/
+│   │   ├── analysis.py
+│   │   └── report.py
+│   │
+│   ├── tools/
+│   │   └── jobs_api.py
+│   │
+│   └── main.py
+│
+├── frontend/
+│   └── streamlit_app.py
+│
+├── samples/
+│
+├── tests/
+│
+├── .env.example
+├── .gitignore
+├── requirements.txt
+├── README.md
+└── WRITEUP.md
+```
+
 ## Requirements
 
-- Python 3.11 or 3.12
-- Adzuna API credentials: https://developer.adzuna.com/
-- Google AI Studio API key: https://aistudio.google.com/apikey
+- Python 3.11 or later
+- Adzuna API credentials
+- Google AI Studio API key
 
-## Setup in VS Code (Windows PowerShell)
+Get API credentials:
+
+- Adzuna: https://developer.adzuna.com/
+- Google AI Studio: https://aistudio.google.com/apikey
+
+## Installation and Setup
+
+### 1. Clone the repository
+
+```bash
+git clone https://github.com/rak-shi/talent-market-scout-agent.git
+
+cd talent-market-scout-agent
+```
+
+### 2. Create a virtual environment
+
+Windows PowerShell:
 
 ```powershell
-python -m venv venv
-.\\venv\\Scripts\\Activate.ps1
+python -m venv .venv
+
+.venv\Scripts\Activate.ps1
+```
+
+### 3. Install dependencies
+
+```powershell
 pip install -r requirements.txt
+```
+
+### 4. Configure environment variables
+
+Copy the example environment file:
+
+```powershell
 Copy-Item .env.example .env
 ```
 
-Edit `.env` and set `ADZUNA_APP_ID`, `ADZUNA_APP_KEY`, and `GOOGLE_API_KEY`.
+Add your credentials to `.env`:
 
-Set `ADZUNA_COUNTRY` to the two-letter Adzuna market code (for example `in` or `us`) and set the corresponding `ADZUNA_CURRENCY`. Set `ADZUNA_SALARY_PERIOD` only after verifying the period represented by the salary values for your market/account.
+```env
+ADZUNA_APP_ID=your_app_id
+ADZUNA_APP_KEY=your_app_key
+ADZUNA_COUNTRY=in
 
-## Run the CLI
+GOOGLE_API_KEY=your_google_api_key
+GEMINI_MODEL=your_supported_gemini_model
+
+ADZUNA_SALARY_PERIOD=
+```
+
+Configure the Adzuna country code for your target market. Configure the salary currency and period only after verifying the API's salary semantics for that market.
+
+**Security:** Never commit `.env` or expose API credentials in screenshots, logs, or public repositories.
+
+## Running the Application
+
+### Streamlit interface
+
+```powershell
+python -m streamlit run frontend/streamlit_app.py
+```
+
+Open the local URL displayed in the terminal.
+
+### CLI application
 
 ```powershell
 python -m app.main
 ```
 
-The CLI pauses for clarifications and resumes the same LangGraph thread. It writes the final JSON and Markdown reports into `samples/`.
+The CLI supports clarification and resumes the same LangGraph thread after the user provides an answer. Generated JSON and Markdown reports are written to `samples/`.
 
-## Run the Streamlit interface
+## Running Tests
 
-```powershell
-streamlit run frontend/streamlit_app.py
-```
-
-## Run tests
+Run the complete test suite:
 
 ```powershell
-pytest -q
+python -m pytest -v
 ```
 
-## Graph workflow
+The test suite covers:
 
-`START -> intake -> (clarify or plan) -> plan -> fetch -> (broaden or analyse) -> brief -> END`
+- Graph routing and clarification
+- Search broadening and retry limits
+- API failure and quota handling
+- Employer and skill analysis
+- Salary validation and calculations
+- Recency analysis
+- Batch splitting
+- Structured report generation
+- JSON serialization and Markdown consistency
 
-The clarification node uses `interrupt()`. The caller resumes it with `Command(resume=...)` and the same `thread_id`. The checkpointer is LangGraph `MemorySaver` (an alias of `InMemorySaver`) for this local assessment implementation. It is not durable across application restarts.
+**Latest local test result:** 22 tests passed.
 
-The Adzuna API is exposed as a LangChain `@tool` and bound to Gemini. The model decides which title variants to search. The tool executes real Adzuna requests; returned records are stored in graph state and deduplicated by job ID/URL.
+## Job Retrieval and Processing
 
-## Analysis methodology
+The Adzuna integration is exposed as a LangChain `@tool` and bound to Gemini.
 
-- Employer frequency and skill occurrence are counted from retrieved postings.
-- Each skill is counted at most once per posting; aliases such as `Postgres` and `PostgreSQL` map to one canonical skill.
-- Salary analysis uses one observation per posting: the midpoint when both salary bounds exist, otherwise the one disclosed bound. The report identifies this calculation basis.
-- Salary percentiles are calculated only if the collected salary records share one configured currency and period.
-- Adzuna's public example response exposes `salary_min` and `salary_max`, but does not label a salary period in that example. Therefore, `ADZUNA_SALARY_PERIOD` is an explicit configuration assumption and must be checked against the market/account before reporting salaries as annual/monthly/hourly.
-- Confidence tags use a documented implementation heuristic in `brief_node`: High at 20+ postings for a skill; Medium at 8–19; Low below 8. These cutoffs are project choices, not Joveo-prescribed thresholds.
-- Hiring outlook is a directional classification derived from posting volume, employer spread and repeated skill patterns. Job advertisements do not directly measure candidate supply; the report states that limitation.
+The model selects suitable job-search queries, while the tool performs the actual API requests.
 
-## Batching and limits
+The retrieval layer:
 
-`split_batches()` supports the required 200-posting batch size. The local starter analysis aggregates all collected records in one pass, which is deterministic and does not send all descriptions to the LLM. For the assessment's more-than-200 case, test the splitter and keep any LLM extraction calls batch-scoped before merging. Adzuna retrieval is limited by configured pages/title and API access.
+- Supports paginated Adzuna requests.
+- Collects up to the configured target, capped at 200 postings.
+- Uses a maximum of four API pages per search.
+- Removes duplicate postings using job identifiers and URLs.
+- Records the API-reported total and the number of postings actually retrieved.
 
-The configured `MINIMUM_POSTINGS` value (default 30) is a project threshold, not a requirement defined by Joveo. Search broadening is limited to two retries.
+The configured retrieval limits are safeguards, not a guarantee that every matching job in the market will be collected.
 
-## Known limitations
+## Market Analysis Methodology
 
-- Adzuna coverage varies by market and may omit or truncate job description text.
-- The skill dictionary is intentionally explicit and should be extended for niche roles.
-- Salary period is not inferred from the numeric value; verify provider semantics before sharing a salary figure.
-- `MemorySaver` is in-memory and loses paused threads after process restart. Use persistent checkpoint storage for a deployed service.
-- Hiring outlook is directional because the input data contains job ads, not direct candidate supply data.
-- The starter UI supports one active run per browser session; it is not a multi-user production service.
+### Job demand
 
-## Submission files to prepare
+Analyses the number of retrieved job postings and their distribution across employers.
+
+### Employer analysis
+
+Counts postings by employer to identify organizations with repeated hiring activity.
+
+### Skills analysis
+
+- Identifies skills from available job-posting information.
+- Counts each skill at most once per posting.
+- Normalizes common aliases such as `Postgres` and `PostgreSQL`.
+
+### Salary analysis
+
+- Uses one salary observation per posting.
+- Uses the midpoint when both salary bounds are available.
+- Uses the disclosed bound when only one is available.
+- Calculates percentiles only when salary observations have a consistent configured currency and period.
+- Does not invent missing salary information.
+
+Adzuna salary values must be interpreted carefully. The salary period is configured explicitly rather than inferred from the numeric value.
+
+### Recency analysis
+
+Analyses posting dates against the selected date range to estimate recent hiring activity.
+
+### Confidence and hiring outlook
+
+Confidence labels are implementation heuristics based on the number of supporting postings:
+
+| Supporting postings | Confidence |
+|---|---|
+| 20 or more | High |
+| 8–19 | Medium |
+| Fewer than 8 | Low |
+
+The hiring outlook uses one of the assessment's required classifications:
+
+- Favourable
+- Competitive
+- Hard to fill
+
+The classification is directional and based on observed job advertisements, employer spread, and recurring skill patterns. Job postings do not directly measure candidate supply, so the report communicates this limitation.
+
+## Batching and Processing Limits
+
+The analysis supports a batch size of up to 200 postings.
+
+When the collected result set exceeds 200 postings:
+
+1. The postings are divided into batches of up to 200.
+2. Each batch is processed separately for LLM-based analysis.
+3. Batch results are combined for the final market brief.
+
+The retrieval layer is separately limited by the configured target, page count, and Adzuna API access.
+
+Search broadening is limited to two retries. The minimum-posting threshold is an implementation setting, not a Joveo-prescribed value.
+
+## Known Limitations
+
+- Adzuna coverage varies by location and job category.
+- Job descriptions may be missing or incomplete.
+- Skill extraction depends on the configured skill dictionary.
+- Salary comparisons require consistent currency and period information.
+- Hiring outlook is directional because job advertisements do not provide direct candidate-supply data.
+- `InMemorySaver` does not persist interrupted workflows across application restarts.
+- The Streamlit application is an assessment/demo implementation, not a multi-user production service.
+
+## Submission Deliverables
 
 - Public GitHub repository
-- `.env.example` (never commit `.env`)
-- `samples/` containing one clear run and one ambiguous run, each with JSON and Markdown output and captured clarification Q&A where applicable
-- One-page architecture write-up
-- 2–3 minute demo walkthrough
+- `.env.example` with no real credentials
+- Sample JSON and Markdown market reports in `samples/`
+- One-page architecture and implementation write-up in `WRITEUP.md`
+- Live Streamlit demonstration
+- 2–3 minute demo walkthrough video (add its link here once uploaded)
 
-Do not commit the confidential assessment PDF.
+**Repository:** https://github.com/rak-shi/talent-market-scout-agent
+
+**Live application:** https://talent-market-scout-agent-rakshi.streamlit.app/
+
+Do not commit the confidential assessment PDF or any API secrets.
+
+---
+
+## Author
+
+Developed as a technical assessment project demonstrating agent orchestration, human-in-the-loop workflows, external API integration, market data analysis, structured outputs, and automated testing.
