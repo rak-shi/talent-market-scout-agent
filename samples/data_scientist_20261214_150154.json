@@ -1,0 +1,381 @@
+{
+  "summary": "This brief analyzes the Data Scientist recruitment market in Bengaluru based on 200 retrieved job postings. Employers show strong demand for machine learning, Python, and SQL expertise across major companies like Amazon, Scripbox, and Target. Candidate supply, applicant volume, and time-to-fill have not been directly measured.",
+  "insights": [
+    {
+      "finding": "192 of 200 postings were listed in the last 30 days.",
+      "confidence": "High",
+      "postings_count": 192,
+      "explanation": "192/200 postings (96.0%) have a creation date within the last 30 days."
+    },
+    {
+      "finding": "Amazon has the highest posting count in the retrieved sample.",
+      "confidence": "Low",
+      "postings_count": 14,
+      "explanation": "Amazon appears in 14 of 200 retrieved postings."
+    },
+    {
+      "finding": "Machine Learning is the most frequently identified skill in the retrieved sample.",
+      "confidence": "Low",
+      "postings_count": 28,
+      "explanation": "Python extraction identified machine learning in 28 of 200 postings. Each posting contributes at most one count for this skill."
+    },
+    {
+      "finding": "200 of 200 postings do not contain employer-disclosed salary data.",
+      "confidence": "High",
+      "postings_count": 200,
+      "explanation": "The employer-disclosed salary rate is 0.0% in this sample. Predicted salary values are not treated as employer disclosures."
+    }
+  ],
+  "recommendations": {
+    "suggested_title": "Data scientist",
+    "salary_min": null,
+    "salary_max": null,
+    "currency": "INR",
+    "salary_period": null,
+    "top_skills": [
+      "machine learning",
+      "python",
+      "sql",
+      "statistics",
+      "aws"
+    ]
+  },
+  "hiring_outlook": "Competitive",
+  "hiring_outlook_reason": "The retrieved sample contains 200 postings, including 192 of 192 dated postings from the last 30 days. This is an advertised-demand signal only; candidate supply was not measured. Candidate supply was not directly measured.",
+  "run_notes": [
+    "Hiring request received and validated.",
+    "Search plan generated.",
+    "Search titles: Data scientist, Junior Data scientist, Associate Data scientist",
+    "Location: Bengaluru",
+    "Date range: Last 7 days.",
+    "Target postings: 200.",
+    "Search executed for title: Data scientist.",
+    "Retrieved 20 new unique postings.",
+    "Total unique postings: 20.",
+    "Search broadened. Attempt 1 of 2.",
+    "Additional title variants: Data scientist Specialist, Data scientist Professional, Graduate Data scientist.",
+    "Search executed for title: Data scientist Specialist.",
+    "Retrieved 180 new unique postings.",
+    "Total unique postings: 200.",
+    "Python analysed 200 postings.",
+    "Employer, skill, recency and salary statistics calculated.",
+    "Evidence prepared for LLM interpretation.",
+    "Unique postings analysed: 200.",
+    "Search broadening attempts: 1.",
+    "Comparable salary statistics unavailable.",
+    "Candidate supply, applicant competition and time-to-fill were not directly measured."
+  ],
+  "market_statistics": {
+    "total_postings": 200,
+    "recent_7_days": 192,
+    "recent_30_days": 192,
+    "dated_postings": 192,
+    "company_counts": {
+      "Amazon": 14,
+      "ADCI - Karnataka": 7,
+      "Scripbox": 7,
+      "Target": 6,
+      "Schneider Electric": 5,
+      "The Nielsen Company": 5,
+      "Sigmoid": 4,
+      "MiQ": 4,
+      "Walmart Global Tech India": 4,
+      "Danaher Corporation": 4,
+      "Capital One": 4,
+      "Dell Technologies": 3,
+      "Novo Nordisk": 3,
+      "Blue Yonder": 3,
+      "SAP": 3,
+      "Cisco": 3,
+      "Wabtec": 2,
+      "TE Connectivity": 2,
+      "Zorba Consulting India": 2,
+      "HSBC": 2,
+      "Welocity": 2,
+      "Infosys Limited": 2,
+      "Lowe's Home Centers": 2,
+      "MongoDB": 2,
+      "Publicis Sapient": 2,
+      "InMobi": 2,
+      "Lifesight": 2,
+      "Natwest Group": 2,
+      "Officeworks": 2,
+      "Teradata": 2,
+      "ThermoFisher Scientific": 2,
+      "Zillow": 2,
+      "International Data Group": 2,
+      "Nestle": 1,
+      "Elogix Software Pvt Ltd": 1,
+      "Halliburton": 1,
+      "Cutshort Lightning": 1,
+      "Bolna AI": 1,
+      "Tazapay": 1,
+      "PriceLabs": 1,
+      "C5i": 1,
+      "ADM": 1,
+      "Sahaj Software": 1,
+      "Elanco": 1,
+      "slice": 1,
+      "Trigent Software Private Limited": 1,
+      "ICON Clinical Research": 1,
+      "Exxat": 1,
+      "Insight Global": 1,
+      "Expedia": 1,
+      "Epsilon": 1,
+      "Welocity.ai": 1,
+      "Siemens Healthineers": 1,
+      "GE HealthCare": 1,
+      "NeoGenCode Technologies Pvt Ltd": 1,
+      "Databricks": 1,
+      "ICON Strategic Solutions": 1,
+      "FM India": 1,
+      "Brillio": 1,
+      "Fox Corporation": 1,
+      "BSR & Co": 1,
+      "Anko GCC": 1,
+      "ASSPL - Karnataka": 1,
+      "Zimmer Biomet": 1,
+      "ADSIPL - Karnataka": 1,
+      "Uniphore": 1,
+      "Athena Health": 1,
+      "Revolut": 1,
+      "Bright Money": 1,
+      "Autodesk": 1,
+      "Albertsons Companies India": 1,
+      "Cashfree Payments India": 1,
+      "SWIGGY": 1,
+      "Corvi Technologies": 1,
+      "Astellas Pharma": 1,
+      "Evnek Technologies Pvt Ltd": 1,
+      "Arivu Educational Consultants": 1,
+      "Bosch Group": 1,
+      "Signify": 1,
+      "People Prime Worldwide Private Limited": 1,
+      "EXL": 1,
+      "Omterra": 1,
+      "Chimera Technologies Pvt. Ltd.": 1,
+      "Arthan": 1,
+      "Labcorp": 1,
+      "SurveyMonkey": 1,
+      "Chevron": 1,
+      "Foundit": 1,
+      "PowerSchool": 1,
+      "EY": 1,
+      "Paytm": 1,
+      "HealthMinds Consulting Private Limited": 1,
+      "Chevron Corporation": 1,
+      "AutoStore System": 1,
+      "CSC": 1,
+      "Hewlett Packard Enterprise": 1,
+      "Future Standard": 1,
+      "Verve": 1,
+      "Oracle": 1,
+      "Rippling": 1,
+      "ADTM Adenza Technology de Mexico S de RL de CV": 1,
+      "ascendion": 1,
+      "Rocket India": 1,
+      "Wabtec Corporation": 1,
+      "Infor": 1,
+      "Automation Anywhere, Inc.": 1,
+      "Konovo": 1,
+      "ABB": 1,
+      "Bayer": 1,
+      "Recruitingbond": 1,
+      "Ensono": 1,
+      "Linde": 1,
+      "Gilead Sciences": 1,
+      "Magna International, Inc": 1,
+      "Archer": 1,
+      "Wells Fargo": 1,
+      "Recruiting Bond": 1,
+      "ECI": 1,
+      "Gilead Sciences, Inc.": 1,
+      "Microsoft Corporation": 1
+    },
+    "top_employers": [
+      {
+        "company": "Amazon",
+        "postings_count": 14,
+        "share_pct": 7.0
+      },
+      {
+        "company": "ADCI - Karnataka",
+        "postings_count": 7,
+        "share_pct": 3.5
+      },
+      {
+        "company": "Scripbox",
+        "postings_count": 7,
+        "share_pct": 3.5
+      },
+      {
+        "company": "Target",
+        "postings_count": 6,
+        "share_pct": 3.0
+      },
+      {
+        "company": "Schneider Electric",
+        "postings_count": 5,
+        "share_pct": 2.5
+      },
+      {
+        "company": "The Nielsen Company",
+        "postings_count": 5,
+        "share_pct": 2.5
+      },
+      {
+        "company": "Sigmoid",
+        "postings_count": 4,
+        "share_pct": 2.0
+      },
+      {
+        "company": "MiQ",
+        "postings_count": 4,
+        "share_pct": 2.0
+      },
+      {
+        "company": "Walmart Global Tech India",
+        "postings_count": 4,
+        "share_pct": 2.0
+      },
+      {
+        "company": "Danaher Corporation",
+        "postings_count": 4,
+        "share_pct": 2.0
+      }
+    ],
+    "skill_counts": {
+      "machine learning": 28,
+      "python": 11,
+      "sql": 7,
+      "statistics": 6,
+      "aws": 5,
+      "azure": 5,
+      "etl": 5,
+      "deep learning": 3,
+      "git": 2,
+      "spark": 2,
+      "java": 2,
+      "mongodb": 2,
+      "gcp": 1,
+      "pandas": 1,
+      "numpy": 1,
+      "power bi": 1,
+      "tableau": 1,
+      "snowflake": 1,
+      "dbt": 1,
+      "javascript": 1
+    },
+    "top_skills": [
+      {
+        "skill": "machine learning",
+        "postings_count": 28,
+        "share_pct": 14.0
+      },
+      {
+        "skill": "python",
+        "postings_count": 11,
+        "share_pct": 5.5
+      },
+      {
+        "skill": "sql",
+        "postings_count": 7,
+        "share_pct": 3.5
+      },
+      {
+        "skill": "statistics",
+        "postings_count": 6,
+        "share_pct": 3.0
+      },
+      {
+        "skill": "aws",
+        "postings_count": 5,
+        "share_pct": 2.5
+      },
+      {
+        "skill": "azure",
+        "postings_count": 5,
+        "share_pct": 2.5
+      },
+      {
+        "skill": "etl",
+        "postings_count": 5,
+        "share_pct": 2.5
+      },
+      {
+        "skill": "deep learning",
+        "postings_count": 3,
+        "share_pct": 1.5
+      },
+      {
+        "skill": "git",
+        "postings_count": 2,
+        "share_pct": 1.0
+      },
+      {
+        "skill": "spark",
+        "postings_count": 2,
+        "share_pct": 1.0
+      },
+      {
+        "skill": "java",
+        "postings_count": 2,
+        "share_pct": 1.0
+      },
+      {
+        "skill": "mongodb",
+        "postings_count": 2,
+        "share_pct": 1.0
+      },
+      {
+        "skill": "gcp",
+        "postings_count": 1,
+        "share_pct": 0.5
+      },
+      {
+        "skill": "pandas",
+        "postings_count": 1,
+        "share_pct": 0.5
+      },
+      {
+        "skill": "numpy",
+        "postings_count": 1,
+        "share_pct": 0.5
+      }
+    ],
+    "salary": {
+      "currency": "INR",
+      "period": null,
+      "records_with_salary": 19,
+      "predicted_records": 19,
+      "employer_disclosed_records": 0,
+      "disclosure_pct": 0.0,
+      "median": null,
+      "p25": null,
+      "p75": null,
+      "comparable": false,
+      "method": "Percentiles are calculated from salary range midpoints for employer-disclosed records only."
+    },
+    "salary_records": 19,
+    "salary_disclosure_count": 0,
+    "salary_disclosure_pct": 0.0,
+    "salary_median": null,
+    "salary_p25": null,
+    "salary_p75": null,
+    "methodology": {
+      "employer_counting": "One count per posting per employer.",
+      "skill_counting": "Each skill is counted at most once per posting.",
+      "recency": "Calculated from the posting creation date.",
+      "salary": "Percentiles are calculated from salary range midpoints for employer-disclosed records only."
+    }
+  },
+  "request": {
+    "role": "Data scientist",
+    "location": "Bengaluru",
+    "experience": "",
+    "work_mode": "Onsite",
+    "currency": "INR"
+  },
+  "questions_asked": [],
+  "clarification_answers": {}
+}

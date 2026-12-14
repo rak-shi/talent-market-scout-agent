@@ -1,0 +1,291 @@
+{
+  "summary": "The retrieved sample contains 77 postings for Data analyst in Bengaluru, with 75 listed in the last 30 days. The most frequently represented employers include Cisco, Schneider Electric, Natwest Group. These figures describe the retrieved postings and should not be treated as a complete count of the local labour market.",
+  "insights": [
+    {
+      "finding": "75 of 77 postings were listed in the last 30 days.",
+      "confidence": "High",
+      "postings_count": 75,
+      "explanation": "75/77 postings (97.4%) have a creation date within the last 30 days."
+    },
+    {
+      "finding": "Cisco has the highest posting count in the retrieved sample.",
+      "confidence": "Low",
+      "postings_count": 4,
+      "explanation": "Cisco appears in 4 of 77 retrieved postings."
+    },
+    {
+      "finding": "SQL is the most frequently identified skill in the retrieved sample.",
+      "confidence": "Low",
+      "postings_count": 10,
+      "explanation": "Python extraction identified sql in 10 of 77 postings. Each posting contributes at most one count for this skill."
+    },
+    {
+      "finding": "77 of 77 postings do not contain employer-disclosed salary data.",
+      "confidence": "High",
+      "postings_count": 77,
+      "explanation": "The employer-disclosed salary rate is 0.0% in this sample. Predicted salary values are not treated as employer disclosures."
+    }
+  ],
+  "recommendations": {
+    "suggested_title": "Data analyst",
+    "salary_min": null,
+    "salary_max": null,
+    "currency": "INR",
+    "salary_period": null,
+    "top_skills": [
+      "sql",
+      "etl",
+      "python",
+      "power bi",
+      "azure"
+    ]
+  },
+  "hiring_outlook": "Competitive",
+  "hiring_outlook_reason": "The retrieved sample contains 77 postings, including 75 of 75 dated postings from the last 30 days. This is an advertised-demand signal only; candidate supply was not measured. Candidate supply was not directly measured.",
+  "run_notes": [
+    "Hiring request received and validated.",
+    "Search plan generated.",
+    "Search titles: Data analyst, Junior Data analyst, Associate Data analyst",
+    "Location: Bengaluru",
+    "Date range: Last 7 days.",
+    "Target postings: 200.",
+    "Search executed for title: Data analyst.",
+    "Retrieved 77 new unique postings.",
+    "Total unique postings: 77.",
+    "Python analysed 77 postings.",
+    "Employer, skill, recency and salary statistics calculated.",
+    "Evidence prepared for LLM interpretation.",
+    "Unique postings analysed: 77.",
+    "Search broadening attempts: 0.",
+    "Comparable salary statistics unavailable.",
+    "Candidate supply, applicant competition and time-to-fill were not directly measured."
+  ],
+  "market_statistics": {
+    "total_postings": 77,
+    "recent_7_days": 75,
+    "recent_30_days": 75,
+    "dated_postings": 75,
+    "company_counts": {
+      "Cisco": 4,
+      "Schneider Electric": 3,
+      "Natwest Group": 3,
+      "Infosys Limited": 3,
+      "Oracle": 3,
+      "Danaher Corporation": 2,
+      "MiQ": 2,
+      "BlackRock": 2,
+      "Kadel Labs": 2,
+      "Cognizant": 2,
+      "Novo Nordisk": 2,
+      "Omterra": 2,
+      "MongoDB": 2,
+      "Kyndryl": 1,
+      "Target": 1,
+      "Insight Global": 1,
+      "Smiths Detection": 1,
+      "Scripbox": 1,
+      "7-Eleven Global Solution Center – India": 1,
+      "Stanley Black and Decker": 1,
+      "Labcorp": 1,
+      "Sattva Consulting": 1,
+      "Future Standard": 1,
+      "Acme Services Private Limited": 1,
+      "Euromonitor": 1,
+      "Cushman & Wakefield": 1,
+      "TE Connectivity": 1,
+      "Azira": 1,
+      "Stryker": 1,
+      "ADTM Adenza Technology de Mexico S de RL de CV": 1,
+      "Bridgestone Americas": 1,
+      "Magna International, Inc": 1,
+      "ASSPL - Karnataka": 1,
+      "Ferguson": 1,
+      "Amazon": 1,
+      "CSC": 1,
+      "Tazapay": 1,
+      "People Prime Worldwide Private Limited": 1,
+      "State Street": 1,
+      "Rentomojo": 1,
+      "The Nielsen Company": 1,
+      "ascendion": 1,
+      "Evnek Technologies Pvt Ltd": 1,
+      "ADM": 1,
+      "Lowe's Home Centers": 1,
+      "ThermoFisher Scientific": 1,
+      "Zorba Consulting India": 1,
+      "Toolyt": 1,
+      "IBM": 1,
+      "Apna": 1,
+      "Olyv": 1,
+      "Zensar Technologies": 1,
+      "GE HealthCare": 1,
+      "Hewlett Packard Enterprise": 1,
+      "InMobi": 1,
+      "Veralto": 1,
+      "Revantage": 1,
+      "Epsilon": 1
+    },
+    "top_employers": [
+      {
+        "company": "Cisco",
+        "postings_count": 4,
+        "share_pct": 5.19
+      },
+      {
+        "company": "Schneider Electric",
+        "postings_count": 3,
+        "share_pct": 3.9
+      },
+      {
+        "company": "Natwest Group",
+        "postings_count": 3,
+        "share_pct": 3.9
+      },
+      {
+        "company": "Infosys Limited",
+        "postings_count": 3,
+        "share_pct": 3.9
+      },
+      {
+        "company": "Oracle",
+        "postings_count": 3,
+        "share_pct": 3.9
+      },
+      {
+        "company": "Danaher Corporation",
+        "postings_count": 2,
+        "share_pct": 2.6
+      },
+      {
+        "company": "MiQ",
+        "postings_count": 2,
+        "share_pct": 2.6
+      },
+      {
+        "company": "BlackRock",
+        "postings_count": 2,
+        "share_pct": 2.6
+      },
+      {
+        "company": "Kadel Labs",
+        "postings_count": 2,
+        "share_pct": 2.6
+      },
+      {
+        "company": "Cognizant",
+        "postings_count": 2,
+        "share_pct": 2.6
+      }
+    ],
+    "skill_counts": {
+      "sql": 10,
+      "etl": 8,
+      "python": 6,
+      "power bi": 3,
+      "azure": 3,
+      "aws": 2,
+      "mongodb": 2,
+      "machine learning": 2,
+      "excel": 1,
+      "spark": 1,
+      "snowflake": 1,
+      "dbt": 1
+    },
+    "top_skills": [
+      {
+        "skill": "sql",
+        "postings_count": 10,
+        "share_pct": 12.99
+      },
+      {
+        "skill": "etl",
+        "postings_count": 8,
+        "share_pct": 10.39
+      },
+      {
+        "skill": "python",
+        "postings_count": 6,
+        "share_pct": 7.79
+      },
+      {
+        "skill": "power bi",
+        "postings_count": 3,
+        "share_pct": 3.9
+      },
+      {
+        "skill": "azure",
+        "postings_count": 3,
+        "share_pct": 3.9
+      },
+      {
+        "skill": "aws",
+        "postings_count": 2,
+        "share_pct": 2.6
+      },
+      {
+        "skill": "mongodb",
+        "postings_count": 2,
+        "share_pct": 2.6
+      },
+      {
+        "skill": "machine learning",
+        "postings_count": 2,
+        "share_pct": 2.6
+      },
+      {
+        "skill": "excel",
+        "postings_count": 1,
+        "share_pct": 1.3
+      },
+      {
+        "skill": "spark",
+        "postings_count": 1,
+        "share_pct": 1.3
+      },
+      {
+        "skill": "snowflake",
+        "postings_count": 1,
+        "share_pct": 1.3
+      },
+      {
+        "skill": "dbt",
+        "postings_count": 1,
+        "share_pct": 1.3
+      }
+    ],
+    "salary": {
+      "currency": "INR",
+      "period": null,
+      "records_with_salary": 6,
+      "predicted_records": 6,
+      "employer_disclosed_records": 0,
+      "disclosure_pct": 0.0,
+      "median": null,
+      "p25": null,
+      "p75": null,
+      "comparable": false,
+      "method": "Percentiles are calculated from salary range midpoints for employer-disclosed records only."
+    },
+    "salary_records": 6,
+    "salary_disclosure_count": 0,
+    "salary_disclosure_pct": 0.0,
+    "salary_median": null,
+    "salary_p25": null,
+    "salary_p75": null,
+    "methodology": {
+      "employer_counting": "One count per posting per employer.",
+      "skill_counting": "Each skill is counted at most once per posting.",
+      "recency": "Calculated from the posting creation date.",
+      "salary": "Percentiles are calculated from salary range midpoints for employer-disclosed records only."
+    }
+  },
+  "request": {
+    "role": "Data analyst",
+    "location": "Bengaluru",
+    "experience": "",
+    "work_mode": "Any",
+    "currency": "INR"
+  },
+  "questions_asked": [],
+  "clarification_answers": {}
+}
